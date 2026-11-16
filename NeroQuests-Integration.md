@@ -26,8 +26,9 @@ chapter stays hidden until Neroland Core's `nerolandcore:reached_orbit` gate is 
 | Cindara Falls Quiet | *server-wide*: the first Tyrant defeat on `nerospace:cindara` | — |
 | Field Guide | complete Crystal Clarity, Second Hands, Boarding Party and Ember Crown | all four |
 
-"Cindara Falls Quiet" is a world-log quest: it listens to the `nerocreatures:boss_pressure` channel
-([Bosses](Bosses.md)) for a falling crossing on the Cindara dimension and completes once for the whole
+"Cindara Falls Quiet" is a world-log quest: it listens to the `nerocreatures:cinder_tyrant_defeated`
+channel ([Bosses](Bosses.md)) for a Cinder Tyrant's defeat on the Cindara dimension (other bosses
+fought on Cindara do not count) and completes once for the whole
 server. A crossing never names a player, which is why personal milestones use gates instead.
 
 The Asteroid Worm has no quest yet: it has no natural spawn, so a quest naming it could never be
@@ -42,11 +43,20 @@ first time something notable happens:
 | ---- | ---------- |
 | `nerocreatures:first_tame` | you tame a Glacite Wisp or Xertz Forager |
 | `nerocreatures:first_deploy` | you deploy a Terraforming Drone from a drone shell |
+| `nerocreatures:first_breed` | you breed a pair or hatch an egg in an Incubator |
+| `nerocreatures:bestiary/scanned/<id>` | you scan that creature with the Field Scanner ([Bestiary](Field-Scanner-and-Bestiary.md)) |
+| `nerocreatures:bestiary/studied/<id>` | you study that creature |
+
+The **Menagerie** chapter uses them: craft a Field Scanner, scan and study the three creatures that
+also live in the overworld (Lumen Moth, Lode Tortoise, Static Swarm), breed a first creature, one
+survey per habitat, the mounts, and the three Apex Altar bosses. The Field Scanner, overworld and
+breeding quests have no `visible_gate`, so they show on a server with no planet mod; every
+off-world quest is hidden behind `nerolandcore:reached_orbit` like the Bestiary chapter.
 
 They are **records, not locks**: they have no requirements, NeroCreatures never checks them for
 access to anything, and a quest reads them with a read-only `gate_open` objective. The rows live in
 Core's progression store, covered by Core's privacy statement and removed by the shared erasure hook
-([Pets & Drones](Pets-and-Drones.md), [`../PRIVACY.md`](../PRIVACY.md)).
+([Pets & Drones](Pets-and-Drones.md), [`PRIVACY.md`](https://github.com/Neroland/nerocreatures/blob/main/PRIVACY.md)).
 
 ## Family tags
 

@@ -69,13 +69,14 @@ A bare id is read as `nerocreatures:`. Tab completion lists every registered bos
 
 ## `/nerocreatures export <player>`
 
-**This is the POPIA/GDPR data-access path.** It prints exactly one player's own NeroCreatures record
-as JSON: their pet and drone ownership rows, and their own contribution to any boss fight currently
-running. Nobody else's rows appear, ever — that is a property of the stores themselves, not of how
-this command prints them.
+**This is the POPIA/GDPR data-access path.** It writes exactly one player's own NeroCreatures record
+as JSON to a file under the world folder (`data/nerocreatures/exports/export-<time>-<random>.json`)
+and replies with the file's path and size only. Nobody else's rows appear, ever — that is a property
+of the export itself, not of how it is delivered. Nothing personal is printed, so running it from the
+console or RCON does not put the record in the server log.
 
 ```text
-/nerocreatures export Dario
+/nerocreatures export Kestrel
 /nerocreatures export 7f0a1c3e-…-b21d          # works for a player who has left
 ```
 
@@ -98,11 +99,37 @@ because a data-access request has to work for someone who is not connected.
 ```
 
 Operator permission is required because this is somebody's personal record. A player asking for
-their own data asks an operator to run it — see [`PRIVACY.md`](../PRIVACY.md). To *erase* rather than
+their own data asks an operator to run it — see [`PRIVACY.md`](https://github.com/Neroland/nerocreatures/blob/main/PRIVACY.md). To *erase* rather than
 read, use Core's own `/neroland data eraseme` (player) or `/neroland data erase <uuid>` (operator),
 which purges the player across every Nero mod at once — see [Data storage](Data-Storage.md).
 
-Long exports are truncated at 32,000 characters with a note; chat is not a file transfer.
+The whole export is written, however long. Where the file system supports it, the file is readable
+by the server's own account only. Give it to the player securely, then delete it.
+
+## `/nerocreatures budget`
+
+Measures how much server tick time NeroCreatures' creatures cost, per species and in total.
+
+| Form | Does |
+| --- | --- |
+| `/nerocreatures budget` | starts a 10-second sample; run it again for progress, then the result |
+| `/nerocreatures budget start [seconds]` | starts a fresh sample of 1 to 60 seconds |
+| `/nerocreatures budget stop` | ends the sample now and shows the result |
+
+The result lists each species id with its milliseconds per server tick and how many were ticking on
+average, most expensive first, then the total. Outside a sample the measurement costs one check per
+creature tick. The output goes to you alone and names species, never players or places.
+
+Far creatures (no player within `farTickDistance`, default 48 blocks) run their own AI work on one
+tick in `farTickInterval` (default 4). Owned, leashed, ridden and fighting creatures never slow down.
+
+**Measured cost (0.5.0).** A 200-creature world with every species mixed in, on a NeoForge 1.21.1
+dedicated server: **2.0 ms per tick** with every creature at full rate (players near all of them) and
+**1.6 ms per tick** with the default far-tick slowing (no player near). One of each of the 35 species
+costs 0.55 ms. On a NeoForge 26.3 dedicated server the same world costs **2.1 ms** and **1.6 ms**, and
+one of each species 0.58 ms. No species costs more than 0.05 ms per creature. Builders can repeat the measurement with the dev-only probe:
+`gradlew :neoforge:<mc>:runBudgetProbe -PbudgetProbe` (a throwaway flat world; it writes
+`runs/probe/budget-probe-<mc>.txt` and stops on its own).
 
 ## `/nerocreatures telemetry-test`
 
@@ -113,20 +140,31 @@ DSN. See [Telemetry](Telemetry.md).
 
 ## `/nerocreatures gallery`
 
-Builds the **creative showcase scene** at your feet: the whole roster frozen and live, the boss
-arena, the pets and drone, and every item on a wall. `/nerocreatures gallery clear` wipes it again.
+Builds the **Menagerie** at your feet: a walkable showcase of every creature (with signs and demo
+plates), every boss in each phase, the alphas, the Radiant morphs, a rideable mount paddock and working
+rows of every block and gear item. See [Menagerie](Menagerie.md).
 
 ```text
-/nerocreatures gallery
-/nerocreatures gallery clear
+/nerocreatures gallery                 build the Menagerie (refused within 160 blocks of another gallery)
+/nerocreatures gallery grid            build the compact flat layout instead
+/nerocreatures gallery tour            go to tour stop 1 of the nearest Menagerie
+/nerocreatures gallery tour <n>        go to stop n (1 to 25); the chat line has Back and Next
+/nerocreatures gallery demo <slot>     play one exhibit's demo, as its plate would
+/nerocreatures gallery clear           remove the nearest gallery within 96 blocks
 ```
 
-Gated harder than the rest of the tree — a **player**, in **creative** — because it rewrites a box
-about 100 × 80 × 16 blocks. It writes nothing about any player: the boss is a display spawn that
-starts no fight and records no contribution, and the pets and drone are shown untamed and unowned.
+Gated harder than the rest of the tree: a **player**, in **creative** (checked when the command runs).
+The Menagerie rewrites a box of 117 x 111 blocks, 21 high, from your feet up; the layer below your
+feet is never touched.
 
-Full description, including the client-side `/ncgallery capture` screenshot harness that photographs
-it, is on the [Gallery](Gallery.md) page.
+It writes nothing about any player. Bosses are posed and start no fight, bar or cooldown; no display
+is tamed, owned or counted; demo plates play visuals only. `clear` removes **only the entities the
+gallery placed** (by tag) plus dropped items and XP: your own pets, mounts and other animals inside the
+box stay, and so do containers that are not the gallery's own blocks. With no gallery within 96 blocks,
+`clear` refuses and changes nothing.
+
+The client-side `/ncgallery capture` screenshot harness that photographs it is on the
+[Gallery](Gallery.md) page.
 
 ## Commands NeroCreatures deliberately does not add
 
@@ -141,6 +179,7 @@ it, is on the [Gallery](Gallery.md) page.
 
 - [Spawning](Spawning.md) — what `list` and `caps` are reporting on
 - [Bosses](Bosses.md) — what `summon-boss` starts
-- [Gallery](Gallery.md) — what `gallery` builds, and the capture harness that shoots it
+- [Menagerie](Menagerie.md) — what `gallery` builds, the demo plates, the tour and the paddock
+- [Gallery](Gallery.md) — the capture harness that photographs it
 - [Data storage](Data-Storage.md) — what `export` exports, and how to erase it
 - [Link module](Link-Module.md) — the companion-app equivalent of the read-only half

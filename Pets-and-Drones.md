@@ -53,11 +53,14 @@ first sneak-click sits it down:
 | Order | What it does |
 | --- | --- |
 | **Sit** | Sits where it is and stays there. |
-| **Stay** | Holds the area it was in when you gave the order — it may wander a few blocks, and walks back if it strays more than 8. Still defends you. |
+| **Stay** | Stands exactly where it is, on its feet: no following, no wandering and no fighting, not even back. |
+| **Guard** | Holds the area it was in when you gave the order — it may wander a few blocks, and walks back if it strays more than 8. Still defends you. |
 | **Follow** | Follows you around. |
 
-Every order is confirmed on your action bar. A pet on any order will still defend its owner and
-still fight back if attacked; it never picks a fight on its own.
+Sneak-clicking cycles Sit, Stay, Guard, Follow. Every order is confirmed on your action bar. Except
+on Stay, a pet still defends its owner and fights back if attacked; it never picks a fight on its
+own. Mounting a mount on Sit or Stay switches it to Follow. A companion app can give the Follow, Stay
+and Sit orders too (see [Link module](Link-Module.md#action-pet_command)).
 
 ### Feeding
 
@@ -125,14 +128,16 @@ changes.
 
 ## Caps
 
-Both caps are server-authoritative config values in `nerocreatures.properties`:
+All four caps are server-authoritative config values in `nerocreatures.properties`:
 
 | Key | Default | Meaning |
 | --- | --- | --- |
 | `maxPetsPerPlayer` | 3 | Tamed pets one player may keep. **0 disables taming entirely.** |
 | `maxDronesPerPlayer` | 2 | Deployed drones one player may have. **0 disables drones entirely.** |
+| `maxMountsPerPlayer` | 2 | Tamed mounts one player may keep, separate from pets. **0 disables mounts.** |
+| `maxIncubatingEggsPerPlayer` | 8 | Eggs one player may have incubating. **0 disables eggs.** |
 
-Both are enforced at the moment of acquisition — tame time and deploy time — because that is the only
+Each is enforced at the moment of acquisition — tame time and deploy time — because that is the only
 moment at which saying no costs the player nothing.
 
 ## What is stored, and how to get rid of it
@@ -141,7 +146,8 @@ NeroCreatures keeps a small server-side index of who owns what, in the world sav
 creature it holds exactly four things:
 
 - the **creature's** entity UUID (a game id, not a player id),
-- whether it is a pet or a drone,
+- whether it is a pet, a mount, a drone or an incubating egg (an egg row holds a random incubation
+  id instead of an entity UUID, plus the game time it hatches),
 - its entity-type id,
 - the id of the dimension it was last registered in,
 
@@ -151,7 +157,7 @@ look in.
 
 A tamed pet also carries its owner's UUID in its own entity data. That is vanilla's design for every
 tameable animal and is inherent to being tameable; it is declared in
-[`../PRIVACY.md`](../PRIVACY.md).
+[`PRIVACY.md`](https://github.com/Neroland/nerocreatures/blob/main/PRIVACY.md).
 
 Two **milestone records** are kept outside this mod, as player-scope progression gates in Neroland
 Core's store: `nerocreatures:first_tame` opens the moment you tame your first pet and
@@ -161,10 +167,12 @@ reads them, nothing else does — and Core's erasure hook removes them with ever
 
 **Erasure.** `/neroland data eraseme` (or an admin's `/neroland data erase <uuid>`) purges you from
 this index *and* frees the creatures: your pets are returned to the wild — owner cleared, order
-reset, ordinary despawnable animals again — and your drones are recalled, dropping their shells where
+reset, ordinary despawnable animals again — your mounts are unsaddled (saddle, panniers and contents
+drop) and released, your egg rows are dropped, and your drones are recalled, dropping their shells where
 they stood. The sweep also checks every loaded level for anything still carrying your UUID, so the
-erase is complete even if the index and the world had drifted apart. Nothing on that path logs who
-was erased.
+erase is complete even if the index and the world had drifted apart. A creature in an unloaded chunk
+is released when it next loads, from a marker the erase leaves (never your UUID; see
+[Data storage](Data-Storage.md)). Nothing on that path logs who was erased.
 
 **Retention.** If the server sets Neroland Core's `dataRetentionDays` above zero, ownership records
 untouched for that long are purged the same way — index row *and* creatures — the first time the
@@ -180,7 +188,7 @@ deeper is **NeroCompanion**'s job when that mod lands.
 
 | NeroCreatures — always | NeroCompanion — if installed |
 | --- | --- |
-| Taming, ownership and its caps; the sit/stay/follow cycle; owner-only interaction; defending its owner; the one species perk; loot; rendering. | Personality, moods, levelling, named abilities, pet inventories, chat, cross-mod errands. |
+| Taming, ownership and its caps; the sit/stay/guard/follow cycle; owner-only interaction; defending its owner; the one species perk; loot; rendering. | Personality, moods, levelling, named abilities, pet inventories, chat, cross-mod errands. |
 
 The hand-off is a small service interface that **NeroCreatures declares** and NeroCompanion
 implements. There is no reflection into the other mod anywhere, no companion mod appears in any
@@ -188,6 +196,13 @@ NeroCreatures manifest, and with no companion mod installed the lookup simply fi
 hook is a no-op. A companion mod may tell NeroCreatures that it is driving a pet's *idle* behaviour,
 in which case NeroCreatures stands down from the species perk — and from nothing else, because
 taming, caps and the command cycle are its contract with the player.
+
+From 0.5.0 the interface also lets a companion mod perch small pets (Lumen Moth, Magnet Crab, Glacite
+Wisp, Slag Beetle: `#nerocreatures:companion_perch`), send fetchers on errands (Lumen Moth, Magnet
+Crab: `#nerocreatures:companion_fetch`), add its own goals at priorities 3 to 6 only, show a hat, and
+**park** a tamed pet in its own storage. A parked pet keeps its row in the ownership store (it still
+counts against your cap, marked `parked`); the pet itself lives in the companion mod's data, which that
+mod erases on its own. A perched pet behaves as if sitting, but keeps its species perk running.
 
 ## See also
 
@@ -197,4 +212,4 @@ taming, caps and the command cycle are its contract with the player.
 - [Data storage](Data-Storage.md) — the ownership store in practical terms: erasure, retention,
   export
 - [Link module](Link-Module.md) — seeing your pets in a companion app, and recalling them
-- [`../PRIVACY.md`](../PRIVACY.md) — the full data-protection statement
+- [`PRIVACY.md`](https://github.com/Neroland/nerocreatures/blob/main/PRIVACY.md) — the full data-protection statement
