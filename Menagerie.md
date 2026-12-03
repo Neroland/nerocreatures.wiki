@@ -1,3 +1,5 @@
+> Read this page on the NerolandMC website, with search and the rest of the docs: <https://nerolandmc.net/wiki/nerocreatures/menagerie/>
+
 # The Menagerie
 
 `/nerocreatures gallery` builds the **Menagerie**: a walkable creative-mode showcase of everything in

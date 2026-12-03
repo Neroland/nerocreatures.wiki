@@ -1,3 +1,5 @@
+> Read this page on the NerolandMC website, with search and the rest of the docs: <https://nerolandmc.net/wiki/nerocreatures/mars/>
+
 # Mars
 
 Mars' creatures spawn in the `nerocreatures:habitat/mars` biome tag (dunes, canyons and polar caps when

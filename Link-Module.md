@@ -1,3 +1,5 @@
+> Read this page on the NerolandMC website, with search and the rest of the docs: <https://nerolandmc.net/wiki/nerocreatures/link-module/>
+
 # Link module (schema 2)
 
 NeroCreatures can show your Bestiary, your creatures and the boss fights you are in to a **Neroland

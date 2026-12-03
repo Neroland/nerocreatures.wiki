@@ -1,3 +1,5 @@
+> Read this page on the NerolandMC website, with search and the rest of the docs: <https://nerolandmc.net/wiki/nerocreatures/drop-map/>
+
 # Drop Map
 
 The canonical answer to "what does this creature drop, and what is it *for*". This page is the

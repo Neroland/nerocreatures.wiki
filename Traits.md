@@ -1,3 +1,5 @@
+> Read this page on the NerolandMC website, with search and the rest of the docs: <https://nerolandmc.net/wiki/nerocreatures/traits/>
+
 # Traits
 
 Every tameable creature, pet or livestock carries **two traits**. They are rolled the first time the

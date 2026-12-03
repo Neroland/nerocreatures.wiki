@@ -1,3 +1,5 @@
+> Read this page on the NerolandMC website, with search and the rest of the docs: <https://nerolandmc.net/wiki/nerocreatures/livestock-and-breeding/>
+
 # Livestock and Breeding
 
 Every livestock (L) and tameable (T) species breeds. Feed two adults their breeding food; egg species

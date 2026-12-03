@@ -1,3 +1,5 @@
+> Read this page on the NerolandMC website, with search and the rest of the docs: <https://nerolandmc.net/wiki/nerocreatures/deep-space/>
+
 # Deep Space
 
 Deep space has one creature in 0.5.0, the **Void Manta**, a flying mount. It spawns in the

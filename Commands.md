@@ -1,3 +1,5 @@
+> Read this page on the NerolandMC website, with search and the rest of the docs: <https://nerolandmc.net/wiki/nerocreatures/commands/>
+
 # Commands
 
 NeroCreatures adds one command tree, `/nerocreatures`, for server owners and operators. There are no

@@ -1,3 +1,5 @@
+> Read this page on the NerolandMC website, with search and the rest of the docs: <https://nerolandmc.net/wiki/nerocreatures/asteroid/>
+
 # Asteroid
 
 The asteroid field's creatures spawn in the `nerocreatures:habitat/asteroid` biome tag (asteroid and

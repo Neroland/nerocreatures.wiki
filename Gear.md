@@ -1,3 +1,5 @@
+> Read this page on the NerolandMC website, with search and the rest of the docs: <https://nerolandmc.net/wiki/nerocreatures/gear/>
+
 # Gear
 
 Ten creature-gear items, each made from a habitat drop, plus the Capture Pod. Gear does not stack,

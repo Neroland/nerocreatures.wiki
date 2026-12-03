@@ -1,3 +1,5 @@
+> Read this page on the NerolandMC website, with search and the rest of the docs: <https://nerolandmc.net/wiki/nerocreatures/nyxara/>
+
 # Nyxara
 
 The twilight world's creatures spawn in the `nerocreatures:habitat/nyxara` biome tag (dayside,

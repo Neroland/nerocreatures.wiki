@@ -1,3 +1,5 @@
+> Read this page on the NerolandMC website, with search and the rest of the docs: <https://nerolandmc.net/wiki/nerocreatures/habitat-blocks/>
+
 # Habitat Blocks
 
 Seven blocks for keeping, breeding and showing creatures, plus the [Apex Altar](Bosses.md#the-apex-altar).

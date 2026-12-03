@@ -1,3 +1,5 @@
+> Read this page on the NerolandMC website, with search and the rest of the docs: <https://nerolandmc.net/wiki/nerocreatures/config/>
+
 # Config
 
 NeroCreatures' settings live in `nerocreatures.properties`, through Neroland Core's config system.

@@ -1,3 +1,5 @@
+> Read this page on the NerolandMC website, with search and the rest of the docs: <https://nerolandmc.net/wiki/nerocreatures/neroquests-integration/>
+
 # NeroQuests integration
 
 NeroCreatures ships a quest chapter inside its own jar. When **NeroQuests** is installed the chapter

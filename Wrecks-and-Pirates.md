@@ -1,3 +1,5 @@
+> Read this page on the NerolandMC website, with search and the rest of the docs: <https://nerolandmc.net/wiki/nerocreatures/wrecks-and-pirates/>
+
 # Wrecks & Pirates
 
 Derelict stations and wrecks spawn in the `nerocreatures:habitat/wrecks` biome tag (the void biome

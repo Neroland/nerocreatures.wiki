@@ -1,3 +1,5 @@
+> Read this page on the NerolandMC website, with search and the rest of the docs: <https://nerolandmc.net/wiki/nerocreatures/data-storage/>
+
 # Data storage
 
 Everything NeroCreatures saves about a player, where it lives, how long it stays, and how to get rid

@@ -1,3 +1,5 @@
+> Read this page on the NerolandMC website, with search and the rest of the docs: <https://nerolandmc.net/wiki/nerocreatures/glacira/>
+
 # Glacira
 
 The frozen world's creatures spawn in the `nerocreatures:habitat/glacira` biome tag (the snowfields,

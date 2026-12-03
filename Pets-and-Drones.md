@@ -1,3 +1,5 @@
+> Read this page on the NerolandMC website, with search and the rest of the docs: <https://nerolandmc.net/wiki/nerocreatures/pets-and-drones/>
+
 # Pets & Drones
 
 The two things in NeroCreatures that become *yours*: tameable alien pets, and the deployable

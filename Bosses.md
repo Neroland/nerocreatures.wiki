@@ -1,3 +1,5 @@
+> Read this page on the NerolandMC website, with search and the rest of the docs: <https://nerolandmc.net/wiki/nerocreatures/bosses/>
+
 # Bosses and the Apex Altar
 
 Planet bosses: what they are, how a fight works, how one turns up, and exactly how the rewards are

@@ -1,3 +1,5 @@
+> Read this page on the NerolandMC website, with search and the rest of the docs: <https://nerolandmc.net/wiki/nerocreatures/luna/>
+
 # Luna
 
 The Moon's creatures. They spawn in the `nerocreatures:habitat/luna` biome tag (the Moon's highlands,

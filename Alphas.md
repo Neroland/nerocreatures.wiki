@@ -1,3 +1,5 @@
+> Read this page on the NerolandMC website, with search and the rest of the docs: <https://nerolandmc.net/wiki/nerocreatures/alphas/>
+
 # Alphas
 
 Any hostile NeroCreatures creature (not bosses, and not anything in the

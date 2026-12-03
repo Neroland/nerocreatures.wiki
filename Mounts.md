@@ -1,3 +1,5 @@
+> Read this page on the NerolandMC website, with search and the rest of the docs: <https://nerolandmc.net/wiki/nerocreatures/mounts/>
+
 # Mounts
 
 0.5.0 adds rideable creatures. They share one mount base, so they all work the same way on every
